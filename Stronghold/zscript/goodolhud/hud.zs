@@ -1048,6 +1048,7 @@ class GoodOlHUDStatusBar : GoodOlHUDStrongholdStatusBar
                 break;
 
               case 'AutoShotgun':
+              case 'PowerAutoShotgun':
                 usingreload = true;
 
                 ammotype2 = ammotype1;
