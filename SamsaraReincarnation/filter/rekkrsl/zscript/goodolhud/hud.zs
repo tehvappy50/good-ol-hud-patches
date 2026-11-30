@@ -4332,7 +4332,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                                 (classnum == CLASS_UNREAL && Weapon(CPlayer.mo.FindInventory("Unreal_GESBioRifle"))) ||
                                 (classnum == CLASS_RTCW && (Weapon(CPlayer.mo.FindInventory("RTCW_MG42")) || Weapon(CPlayer.mo.FindInventory("RTCW_Browning"))));
 
-        bool hasslot7 = (classnum == CLASS_DOOM && altclassnum == 0 && CPlayer.mo.FindInventory("GotWeapon7")) ||
+        bool hasslot7 = (classnum == CLASS_DOOM && (altclassnum == 0 || altclassnum == 3) && CPlayer.mo.FindInventory("GotWeapon7")) ||
                         (classnum == CLASS_DOOM && altclassnum == 1 && (CPlayer.mo.FindInventory("GotWeapon7") || Weapon(CPlayer.mo.FindInventory(" Unmaker ")))) ||
                         (classnum == CLASS_DOOM && altclassnum == 2 && (CPlayer.mo.FindInventory("GotWeapon7") || Weapon(CPlayer.mo.FindInventory("Pyro Cannon")))) ||
                         (classnum == CLASS_CALEB && Weapon(CPlayer.mo.FindInventory("LifeLeech"))) ||
