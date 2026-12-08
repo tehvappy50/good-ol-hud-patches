@@ -2162,15 +2162,11 @@ class GoodOlHUDStatusBar : BaseStatusBar
                 {
                   case 'Spellbook': currentmode = CPlayer.mo.FindInventory("WTSpellCounter"); break;
                   case 'Bow and Arrows': currentmode = CPlayer.mo.FindInventory("WTBowUpgrade"); break;
-
-                  case 'Shortsword':
-                  case 'Broad Sword':
-                    currentmode = CPlayer.mo.FindInventory("WTSlotIClip");
-                    break;
-
+                  case 'Shortsword': currentmode = CPlayer.mo.FindInventory("WTSlotIClip"); break;
                   case 'Battle Axe': currentmode = CPlayer.mo.FindInventory("WTSlotIIClip"); break;
                   case 'Ice Halberd': currentmode = CPlayer.mo.FindInventory("WTSlotIVClip"); break;
                   case 'Fire Mace': currentmode = CPlayer.mo.FindInventory("WTSlotVClip"); break;
+                  case 'Broad Sword': currentmode = CPlayer.mo.FindInventory("WTSlotVSClip"); break;
                   case 'Frozen Two-Hand Sword': currentmode = CPlayer.mo.FindInventory("WTSlotVIIClip"); break;
                   case 'Pike Axe': currentmode = CPlayer.mo.FindInventory("WTSlotIIIClip"); break;
                 }
@@ -2191,8 +2187,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                     }
                     break;
 
-                  case 'Bow and Arrows': weaponmode = weaponmode .. (currentmode ? "" : "UN") .. "ENCHANTED"; break;
-                  default: weaponmode = weaponmode .. (!currentmode ? "" : "UN") .. "ENCHANTED"; break;
+                  default: weaponmode = weaponmode .. (currentmode ? "" : "UN") .. "ENCHANTED"; break;
                 }
                 break;
 
@@ -3234,9 +3229,13 @@ class GoodOlHUDStatusBar : BaseStatusBar
               case 'Witchaven_Dagger':
               case 'Shortsword':
               case 'Broad Sword':
-                currentmode = weaponname != "Witchaven_Dagger" ? CPlayer.mo.FindInventory("WTSlotIClip") : null;
+                switch (weaponname)
+                {
+                  case 'Shortsword': currentmode = CPlayer.mo.FindInventory("WTSlotIClip"); break;
+                  case 'Broad Sword': currentmode = CPlayer.mo.FindInventory("WTSlotVSClip"); break;
+                }
 
-                if (currentmode) { ammotype1 = null; }
+                if (!currentmode) { ammotype1 = null; }
 
                 if (CPlayer.mo.FindInventory("WTShieldActive"))
                 {
@@ -3315,16 +3314,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                   case 'Pike Axe': currentmode = CPlayer.mo.FindInventory("WTSlotIIIClip"); break;
                 }
 
-                switch (weaponname)
-                {
-                  case 'Bow and Arrows':
-                    if (!currentmode) { ammotype1 = null; }
-                    break;
-
-                  default:
-                    if (currentmode) { ammotype1 = null; }
-                    break;
-                }
+                if (!currentmode) { ammotype1 = null; }
                 break;
 
               case 'MagicFist':
