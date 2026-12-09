@@ -3241,7 +3241,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                     if (!ammotype1) { ammotype1 = usingshield; }
                     else { ammotype2 = usingshield; }
                 } else {
-                    if (weaponname == "Broad Sword" && Weapon(CPlayer.mo.FindInventory("Fire Mace")) && !currentmode)
+                    if (weaponname == "Broad Sword" && Weapon(CPlayer.mo.FindInventory("Fire Mace")) && CPlayer.mo.FindInventory("WTSlotVClip"))
                     {
                         if (!ammotype1) { ammotype1 = usingrocketammo; }
                         else { ammotype2 = usingrocketammo; }
