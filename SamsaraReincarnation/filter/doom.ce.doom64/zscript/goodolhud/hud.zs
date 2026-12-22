@@ -2750,6 +2750,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
 
               // Pistol ammo
               case ' Rifle ':
+              case 'Stronghold_GargoyleWand':
               case 'Mini-Zorcher':
               case 'Micro-Zorcher':
               case 'Dual Mini-Zorchers':
