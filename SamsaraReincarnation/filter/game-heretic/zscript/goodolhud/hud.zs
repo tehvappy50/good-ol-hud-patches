@@ -2489,7 +2489,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
 
     protected virtual void GOHDrawAmmo(int coordbasex, int coordbasey)
     {
-        int maxammos = 121 * 3; // some of these are magazines or counters (charge/overheating/etc.)
+        int maxammos = 122 * 3; // some of these are magazines or counters (charge/overheating/etc.)
 
         static const Name AmmoDefinitions[] = // have to use Name for switch/case and DECORATE purposes
         {
@@ -2518,9 +2518,10 @@ class GoodOlHUDStatusBar : BaseStatusBar
             "MiniMissiles",            "brown",     "[Brown]",
             "EnergyPod",               "lightblue", "[LightBlue]",
             // Doomguy (Stronghold)
-            "DoomguyStrMines", "cyan",     "[Cyan]",
-            "DoomguyStrGas",   "deeppink", "[Bijou]",
-            // Doomguy (Complex)
+            "DoomguyStrMines",       "cyan",          "[Cyan]",
+            "DoomguyStrGas",         "deeppink",      "[Bijou]",
+            "DoomguyStrBladeCharge", "blueyellowred", "BlueYellowRed",
+            // Doomguy (Complex Doom)
             "ComplexDoom_HandGrenadeAmmo", "black", "[Black]",
             "ComplexDoom_PistolMagazine",  "white", "[White]",
             // B.J. Blazkowicz (Castle Totenkopf SDL)
@@ -3022,6 +3023,10 @@ class GoodOlHUDStatusBar : BaseStatusBar
                     }
                     break;
                 }
+                break;
+
+              case 'Stronghold_VorpalBlade':
+                showammo1perc = true;
                 break;
 
               case ' Shotgun ':
@@ -3642,6 +3647,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                 ammostring = "$GOODOLHUD_" .. (ammoname == "ThrowPower" && weaponname == "BloodFlamethrower" ? "CHARGE" : "THROWPOWER");
                 break;
 
+              case 'DoomguyStrBladeCharge':
               case 'Duke64PlasmaCharge':
               case 'PSSacredManacleCharges':
               case 'Catacomb3D_ChargeTime':
@@ -4349,6 +4355,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
         let descentsecondary = CPlayer.mo.FindInventory("DescentSecondaryCounter");
 
         bool usingslot1 = (classnum == CLASS_DOOM && weaponname == " Chainsaw ") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Stronghold_VorpalBlade") ||
                           (classnum == CLASS_CHEX && (weaponname == "Super Bootspork" || weaponname == "Zorch Gloves")) ||
                           (classnum == CLASS_HERETIC && weaponname == "Gauntlets of the Necromancer") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == "Knife" && CPlayer.mo.FindInventory("BJSuperKnife")) ||
