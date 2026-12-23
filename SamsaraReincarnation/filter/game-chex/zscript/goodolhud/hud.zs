@@ -4492,7 +4492,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
 
         bool usingslot4 = (classnum == CLASS_DOOM && weaponname == " Chaingun ") ||
                           (classnum == CLASS_DOOM && altclassnum == 0 && weaponname == " Machine Gun ") ||
-                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == " Flamer ") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && (weaponname == "Stronghold_SoulLeech" || weaponname == " Flamer ")) ||
                           (classnum == CLASS_CHEX && weaponname == "Rapid Zorcher") ||
                           (classnum == CLASS_HERETIC && weaponname == "Dragon Claw") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == "  Chaingun  ") ||
