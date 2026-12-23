@@ -4781,7 +4781,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
 
         bool usingslot6 = (classnum == CLASS_DOOM && weaponname == "Plasma Rifle") ||
                           (classnum == CLASS_DOOM && altclassnum == 0 && weaponname == " Incinerator ") ||
-                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Stunner Rifle") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && (weaponname == "Stronghold_HellforgeCannon" || weaponname == "Stunner Rifle")) ||
                           (classnum == CLASS_CHEX && weaponname == "Phasing Zorcher") ||
                           (classnum == CLASS_HERETIC && weaponname == "Hellstaff") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == " Flamethrower ") ||
@@ -4846,7 +4846,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
         bool usingslot7 = (classnum == CLASS_DOOM && weaponname == "B.F.G. 9000") ||
                           (classnum == CLASS_DOOM && altclassnum == 0 && (weaponname == "B.F.G. 2704" || weaponname == "Calamity Blade")) ||
                           (classnum == CLASS_DOOM && altclassnum == 1 && weaponname == " Unmaker ") ||
-                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Pyro Cannon") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && (weaponname == "Stronghold_SoulReaver" || weaponname == "Pyro Cannon")) ||
                           (classnum == CLASS_CHEX && weaponname == "LAZ Device") ||
                           (classnum == CLASS_HERETIC && (weaponname == "DSparilStaff" || weaponname == "DSparilStaffMinion")) ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == "Spear of Destiny") ||
