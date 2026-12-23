@@ -4447,8 +4447,8 @@ class GoodOlHUDStatusBar : BaseStatusBar
                           (classnum == CLASS_OUTLAWS && weaponname == "Outlaws_Shotgun");
 
         bool usingslot3 = (classnum == CLASS_DOOM && weaponname == "Super Shotgun") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && (weaponname == "Stronghold_DemonShredder" || weaponname == "Automatic Shotgun")) ||
                           (classnum == CLASS_DOOM && altclassnum == 3 && weaponname == "ComplexDoom_AssaultShotgun") ||
-                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Automatic Shotgun") ||
                           (classnum == CLASS_CHEX && weaponname == "Super Large Zorcher") ||
                           (classnum == CLASS_HERETIC && weaponname == "Ethereal Crossbow") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == "Mauser Rifle") ||
