@@ -4400,6 +4400,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                           (classnum == CLASS_OUTLAWS && weaponname == "Outlaws_Knife");
 
         bool usingslot2 = (classnum == CLASS_DOOM && weaponname == " Shotgun ") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Stronghold_BloodBane") ||
                           (classnum == CLASS_CHEX && weaponname == "Large Zorcher") ||
                           (classnum == CLASS_HERETIC && weaponname == " Firemace ") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == "Machine Gun") ||
@@ -4555,7 +4556,7 @@ class GoodOlHUDStatusBar : BaseStatusBar
                                   (classnum == CLASS_OUTLAWS && weaponname == "Outlaws_OrganGun");
 
         bool usingslot5 = (classnum == CLASS_DOOM && weaponname == "Rocket Launcher") ||
-                          (classnum == CLASS_DOOM && altclassnum == 2 && weaponname == "Land Mine Layer") ||
+                          (classnum == CLASS_DOOM && altclassnum == 2 && (weaponname == "Stronghold_Hellstaff" || weaponname == "Land Mine Layer")) ||
                           (classnum == CLASS_CHEX && weaponname == "Zorch Propulsor") ||
                           (classnum == CLASS_HERETIC && weaponname == "Phoenix Rod") ||
                           (classnum == CLASS_WOLFEN && altclassnum != 2 && weaponname == " Rocket Launcher ") ||
